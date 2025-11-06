@@ -2,147 +2,209 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Učíme se noty 🎵</title>
 <style>
-  body {
+/* Základní styly */
+body {
     background-color: #007BFF;
     font-family: "Segoe UI", sans-serif;
     color: white;
     text-align: center;
     margin: 0;
     padding: 0;
-  }
+    padding-top: 10px;
+}
 
-  h1 {
+h1 {
     margin-top: 10px;
-  }
+    font-size: 28px;
+}
 
-  /* 🎼 Notová osnova */
-  #staff {
+/* 🎼 Notová osnova */
+#staff {
     position: relative;
     display: inline-block;
-    width: 480px;
-    height: 240px;
+    width: 90%;
+    max-width: 600px;
+    height: 300px;
     background: white;
-    border-radius: 10px;
+    border-radius: 15px;
     margin-top: 20px;
     user-select: none;
-  }
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
 
-  .line {
+.line {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 2px;
+    height: 3px;
     background: black;
-  }
+}
 
-  /* Pět linek */
-  .l1 { top: 60px; }
-  .l2 { top: 90px; }
-  .l3 { top: 120px; }
-  .l4 { top: 150px; }
-  .l5 { top: 180px; }
+/* Rozmístění linek - Rozteč 40px */
+.l1 { top: 70px; }  
+.l2 { top: 110px; } 
+.l3 { top: 150px; } 
+.l4 { top: 190px; } 
+.l5 { top: 230px; } 
 
-  /* Pomocná linka C1 */
-  .helper-line {
+/* Pomocná linka C1 na 270px */
+.helper-line {
     position: absolute;
-    left: 170px;
-    width: 140px;
-    height: 2px;
+    left: 30%;
+    width: 40%;
+    height: 3px;
     background: black;
-    opacity: 0.6;
-    top: 198px;
-  }
+    opacity: 0.8;
+    top: 270px; 
+}
 
-  #clef {
+#clef {
     position: absolute;
-    left: 10px;
-    top: 40px;
-    font-size: 100px;
+    left: 20px;
+    top: 50px;
+    font-size: 140px;
     color: black;
-  }
+}
 
-  /* 🎵 Oblast pro notu a posuvky pod osnovou */
-  #draggable-area {
+/* 🎵 Oblast pro notu a posuvky - ovládací prvky */
+#draggable-area {
     position: relative;
-    width: 480px;
-    height: 100px;
+    width: 90%;
+    max-width: 600px;
+    height: 120px;
     margin: 10px auto;
-  }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 10px;
+}
 
-  #draggable-note {
-    position: absolute;
-    width: 25px;
-    height: 18px;
+#draggable-note {
+    position: static;
+    width: 40px;
+    height: 30px;
     background: black;
     border-radius: 50%;
-    cursor: grab;
-    top: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: none;
-  }
-
-  .accidental {
-    position: absolute;
-    font-size: 30px;
-    cursor: grab;
-    color: #00FF00;
-    font-weight: bold;
-    display: none;
-  }
-
-  #sharp { left: 45%; top: 60px; }
-  #flat { left: 55%; top: 60px; }
-
-  #controls {
-    margin-top: 20px;
-  }
-
-  #controls button {
-    padding: 10px 20px;
-    margin: 5px;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
     cursor: pointer;
-  }
+    margin: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s;
+}
 
-  #result {
-    font-size: 26px;
-    color: yellow;
+#draggable-note.selected {
+    outline: 5px solid yellow;
+    transform: scale(1.1);
+}
+
+.accidental {
+    position: static;
+    font-size: 50px;
+    cursor: pointer;
+    color: white;
     font-weight: bold;
-    margin-top: 10px;
-  }
+    margin: 0 20px;
+    transition: transform 0.1s;
+    text-shadow: 0 0 5px black;
+}
+
+.accidental.selected {
+    outline: 5px solid yellow;
+    transform: scale(1.1);
+}
+
+/* Tlačítka */
+#controls {
+    margin-top: 30px;
+}
+
+#controls button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #28a745;
+    color: white;
+    box-shadow: 0 4px #1e7e34;
+    transition: all 0.2s;
+}
+
+#controls button:active {
+    box-shadow: 0 2px #1e7e34;
+    transform: translateY(2px);
+}
+
+#checkBtn {
+    background-color: #ffc107;
+    box-shadow: 0 4px #e0a800;
+    color: black;
+}
+#checkBtn:active {
+    box-shadow: 0 2px #e0a800;
+}
+
+
+#result {
+    font-size: 32px;
+    color: #ffc107;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Styly pro umístěnou notu/posuvku */
+.placed-note {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    background: black;
+    border-radius: 50%;
+}
+
+.placed-accidental {
+    position: absolute;
+    font-size: 50px;
+    color: black;
+    font-weight: bold;
+    pointer-events: none;
+    margin: 0;
+    padding: 0;
+    line-height: 0.8; 
+}
 </style>
 </head>
 <body>
 <h1>Učíme se noty 🎶</h1>
 
 <div id="staff">
-  <div id="clef">𝄞</div>
+    <div id="clef">𝄞</div>
 
-  <!-- 5 linek -->
-  <div class="line l1"></div>
-  <div class="line l2"></div>
-  <div class="line l3"></div>
-  <div class="line l4"></div>
-  <div class="line l5"></div>
+    <div class="line l1"></div>
+    <div class="line l2"></div> 
+    <div class="line l3"></div> 
+    <div class="line l4"></div> 
+    <div class="line l5"></div> 
 
-  <!-- Pomocná linka -->
-  <div class="helper-line"></div>
+    <div class="helper-line"></div>
 </div>
 
-<!-- 🎵 Noty a posuvky pod osnovou -->
 <div id="draggable-area">
-  <div id="draggable-note" draggable="true"></div>
-  <div id="sharp" class="accidental" draggable="true">♯</div>
-  <div id="flat" class="accidental" draggable="true">♭</div>
+    <div id="draggable-note"></div>
+    <div id="sharp" class="accidental">♯</div>
+    <div id="flat" class="accidental">♭</div>
 </div>
 
 <div id="controls">
-  <button id="startBtn">Začít hru</button>
+    <button id="startBtn">Začít hru</button>
+    <button id="checkBtn">Zkontrolovat</button>
 </div>
 
 <p>Aktuální nota: <span id="currentNote">-</span></p>
@@ -151,164 +213,283 @@
 
 <script>
 const notes = [
-  "C1","CIS","CES",
-  "D","DIS","DES",
-  "E","EIS","ES",
-  "F","FIS","FES",
-  "G","GIS","GES",
-  "A","AIS","AS",
-  "H","HIS","HES",
-  "C2"
+    "C1","CIS1","CES1", 
+    "D","DIS","DES",   
+    "E","EIS","ES",    
+    "F","FIS","FES",   
+    "G","GIS","GES",   
+    "A","AIS","AS",    
+    "H","HIS","HES",   
+    "C2","CIS2","CES2" 
 ];
 
-// přesné výšky v pixelech – C1 na pomocné lince
 const notePositions = {
-  "C1":198, "CIS":198, "CES":198,
-  "D":185, "DIS":185, "DES":185,
-  "E":180, "EIS":180, "ES":180,
-  "F":165, "FIS":165, "FES":165,
-  "G":150, "GIS":150, "GES":150,
-  "A":135, "AIS":135, "AS":135,
-  "H":120, "HIS":120, "HES":120,
-  "C2":105
+    // C1, CIS1, CES1 na pomocné lince (270px)
+    "C1":270, "CIS1":270, "CES1":270, 
+    // D, DIS, DES v mezeře pod L5 (250px)
+    "D":250, "DIS":250, "DES":250,
+    // E, EIS, ES na lince L5 (230px)
+    "E":230, "EIS":230, "ES":230, 
+    // F, FIS, FES v mezeře mezi L5 a L4 (210px)
+    "F":210, "FIS":210, "FES":210,
+    // G, GIS, GES na lince L4 (190px)
+    "G":190, "GIS":190, "GES":190,
+    // A, AIS, AS v mezeře mezi L4 a L3 (170px)
+    "A":170, "AIS":170, "AS":170,
+    // H, HIS, HES na lince L3 (150px)
+    "H":150, "HIS":150, "HES":150,
+    // C2, CIS2, CES2 v mezeře mezi L3 a L2 (130px)
+    "C2":130, "CIS2":130, "CES2":130 
 };
+
+// Hodnota vertikálního posunu pro přesné zarovnání středu křížku
+const ACCIDENTAL_OFFSET = 18; 
+// ❗ Optimalizovaný offset pro bříško Béčka (♭) - vyžaduje doladění
+const FLAT_OFFSET = 12; 
 
 const staff = document.getElementById("staff");
 const noteEl = document.getElementById("draggable-note");
 const sharpEl = document.getElementById("sharp");
 const flatEl = document.getElementById("flat");
 const startBtn = document.getElementById("startBtn");
+const checkBtn = document.getElementById("checkBtn"); 
 const currentNoteSpan = document.getElementById("currentNote");
 const scoreSpan = document.getElementById("score");
 const resultSpan = document.getElementById("result");
 
 let currentNote = null;
 let score = 0;
-let placedNote = null;
-let placedAccidental = null;
+let placedElements = [];
 let gameRunning = false;
+let selectedTool = null;
 
 function randomNote() {
-  return notes[Math.floor(Math.random() * notes.length)];
+    return notes[Math.floor(Math.random() * notes.length)];
 }
 
 function startGame() {
-  score = 0;
-  scoreSpan.textContent = 0;
-  resultSpan.textContent = "";
-  gameRunning = true;
-  noteEl.style.display = "block";
-  sharpEl.style.display = "block";
-  flatEl.style.display = "block";
-  nextNote();
+    score = 0;
+    scoreSpan.textContent = 0;
+    resultSpan.textContent = "";
+    gameRunning = true;
+    nextNote();
 }
 
 function nextNote() {
-  currentNote = randomNote();
-  currentNoteSpan.textContent = currentNote;
-  if (placedNote) { placedNote.remove(); placedNote = null; }
-  if (placedAccidental) { placedAccidental.remove(); placedAccidental = null; }
-}
+    currentNote = randomNote();
+    currentNoteSpan.textContent = currentNote;
+    
+    placedElements.forEach(el => el.remove());
+    placedElements = [];
 
-// Drag & drop
-[noteEl, sharpEl, flatEl].forEach(el => {
-  el.addEventListener("dragstart", e => {
-    e.dataTransfer.setData("text/plain", el.id);
-  });
-});
-
-staff.addEventListener("dragover", e => e.preventDefault());
-
-staff.addEventListener("drop", e => {
-  e.preventDefault();
-  if (!gameRunning) return;
-
-  const id = e.dataTransfer.getData("text/plain");
-
-  // 🎵 Umístění noty
-  if (id === "draggable-note") {
-    if (placedNote) placedNote.remove();
-    const y = e.offsetY;
-    let closest = null, minDiff = Infinity;
-    for (const [note, pos] of Object.entries(notePositions)) {
-      const diff = Math.abs(pos - y);
-      if (diff < minDiff) { minDiff = diff; closest = note; }
-    }
-
-    placedNote = document.createElement("div");
-    placedNote.style.position = "absolute";
-    placedNote.style.left = e.offsetX - 12 + "px";
-    placedNote.style.top = notePositions[closest] - 9 + "px";
-    placedNote.style.width = "25px";
-    placedNote.style.height = "18px";
-    placedNote.style.borderRadius = "50%";
-    placedNote.style.background = "black";
-    staff.appendChild(placedNote);
-
-    checkIfBothPlaced();
-  }
-
-  // 🎵 Umístění posuvky – zarovnání na linku/mezeru
-  if (id === "sharp" || id === "flat") {
-    if (placedAccidental) placedAccidental.remove();
-    const y = e.offsetY;
-    let closest = null, minDiff = Infinity;
-    for (const [note, pos] of Object.entries(notePositions)) {
-      const diff = Math.abs(pos - y);
-      if (diff < minDiff) { minDiff = diff; closest = note; }
-    }
-
-    placedAccidental = document.createElement("div");
-    placedAccidental.textContent = id === "sharp" ? "♯" : "♭";
-    placedAccidental.style.position = "absolute";
-    placedAccidental.style.left = e.offsetX - 15 + "px";
-    placedAccidental.style.top = notePositions[closest] - 20 + "px";
-    placedAccidental.style.fontSize = "30px";
-    placedAccidental.style.color = "#00FF00";
-    staff.appendChild(placedAccidental);
-
-    checkIfBothPlaced();
-  }
-});
-
-// 🧠 Vyhodnocení
-function checkIfBothPlaced() {
-  if (!placedNote || !currentNote) return;
-
-  let y = parseFloat(placedNote.style.top) + 9;
-  let closest = null, minDiff = Infinity;
-  for (const [note, pos] of Object.entries(notePositions)) {
-    const diff = Math.abs(pos - y);
-    if (diff < minDiff) { minDiff = diff; closest = note; }
-  }
-
-  let noteToCheck = closest;
-  if (placedAccidental) {
-    const acc = placedAccidental.textContent;
-    if (acc === "♯" && !noteToCheck.endsWith("IS")) noteToCheck = noteToCheck[0] + "IS";
-    if (acc === "♭" && !noteToCheck.endsWith("ES")) noteToCheck = noteToCheck[0] + "ES";
-  }
-
-  if (noteToCheck === currentNote) {
-    resultSpan.textContent = "✅ Správně!";
-    score++;
-    scoreSpan.textContent = score;
-  } else {
-    resultSpan.textContent = "❌ Špatně!";
-  }
-
-  setTimeout(() => {
-    if (placedNote) { placedNote.remove(); placedNote = null; }
-    if (placedAccidental) { placedAccidental.remove(); placedAccidental = null; }
+    [noteEl, sharpEl, flatEl].forEach(el => el.classList.remove('selected'));
+    selectedTool = null;
     resultSpan.textContent = "";
-    nextNote();
-  }, 1200);
 }
+
+// ------------------------------------------------------------------
+// Krok 1: Výběr noty/posuvky klepnutím
+// ------------------------------------------------------------------
+[noteEl, sharpEl, flatEl].forEach(el => {
+    el.addEventListener("click", () => {
+        if (!gameRunning) return;
+
+        [noteEl, sharpEl, flatEl].forEach(e => e.classList.remove('selected'));
+        if (selectedTool === el.id) {
+            selectedTool = null;
+        } else {
+            el.classList.add('selected');
+            selectedTool = el.id;
+        }
+    });
+});
+
+// ------------------------------------------------------------------
+// Krok 2: Umístění noty/posuvky klepnutím na osnovu
+// ------------------------------------------------------------------
+staff.addEventListener("click", handleStaffClick);
+
+function handleStaffClick(e) {
+    if (!gameRunning) return;
+    
+    const clickY = e.offsetY;
+    const clickX = e.offsetX;
+    
+    if (!selectedTool) {
+        resultSpan.textContent = "Vyberte notu (kolečko) nebo posuvku!";
+        setTimeout(() => resultSpan.textContent = "", 1000);
+        return;
+    }
+
+    // Najít nejbližší notovou pozici (Y)
+    let targetPos = null;
+    let minDiff = Infinity;
+    
+    const baseNotePositions = new Set(Object.values(notePositions));
+
+    baseNotePositions.forEach(pos => {
+        const diff = Math.abs(pos - clickY);
+        if (diff < minDiff) { 
+            minDiff = diff; 
+            targetPos = pos; 
+        }
+    });
+    
+    if (!targetPos) return;
+    
+    // --- Umístění prvků ---
+
+    if (selectedTool === "draggable-note") {
+        const existingNoteIndex = placedElements.findIndex(el => el.classList.contains('placed-note'));
+        if (existingNoteIndex !== -1) {
+            placedElements[existingNoteIndex].remove();
+            placedElements.splice(existingNoteIndex, 1);
+        }
+        
+        const placedNote = document.createElement("div");
+        placedNote.classList.add('placed-note');
+        placedNote.setAttribute('data-ypos', targetPos); 
+        
+        placedNote.style.left = clickX - 20 + "px"; 
+
+        if (targetPos === notePositions['C1']) { 
+            placedNote.style.borderTop = '3px solid black';
+            placedNote.style.width = '50px'; 
+            placedNote.style.left = clickX - 25 + "px"; 
+        }
+
+        placedNote.style.top = targetPos - 15 + "px"; 
+        staff.appendChild(placedNote);
+        placedElements.push(placedNote);
+
+        if (isAccidentalNeeded(currentNote)) {
+            const placedAccidental = placedElements.find(el => el.classList.contains('placed-accidental'));
+            if (!placedAccidental) {
+                selectedTool = currentNote.includes("IS") ? "sharp" : "flat";
+                noteEl.classList.remove('selected');
+                document.getElementById(selectedTool.replace('draggable-', '')).classList.add('selected');
+            }
+        }
+
+    } else if (selectedTool === "sharp" || selectedTool === "flat") {
+        const existingAccidentalIndex = placedElements.findIndex(el => el.classList.contains('placed-accidental'));
+        if (existingAccidentalIndex !== -1) {
+            placedElements[existingAccidentalIndex].remove();
+            placedElements.splice(existingAccidentalIndex, 1);
+        }
+        
+        const placedAccidental = document.createElement("div");
+        placedAccidental.classList.add('placed-accidental');
+        placedAccidental.textContent = selectedTool === "sharp" ? "♯" : "♭";
+        placedAccidental.setAttribute('data-ypos', targetPos); 
+
+        placedAccidental.style.left = clickX - 25 + "px"; 
+        
+        // ❗ Použijte nový FLAT_OFFSET pro Béčko, starý ACCIDENTAL_OFFSET pro Křížek
+        if (selectedTool === "flat") {
+            placedAccidental.style.top = targetPos - FLAT_OFFSET + "px"; 
+        } else { // sharp
+            placedAccidental.style.top = targetPos - ACCIDENTAL_OFFSET + "px"; 
+        }
+        
+        staff.appendChild(placedAccidental);
+        placedElements.push(placedAccidental);
+        
+        const placedNote = placedElements.find(el => el.classList.contains('placed-note'));
+        if (!placedNote) {
+            selectedTool = 'draggable-note';
+            sharpEl.classList.remove('selected');
+            flatEl.classList.remove('selected');
+            noteEl.classList.add('selected');
+        }
+    }
+}
+
+// Pomocná funkce pro kontrolu, zda nota vyžaduje posuvku
+function isAccidentalNeeded(noteName) {
+    return noteName.includes("IS") || noteName.includes("ES");
+}
+
+// Získání názvu ZÁKLADNÍ noty z Y pozice (pouze C1, D, E, F, G, A, H, C2)
+function getBaseNoteNameFromY(yPos) {
+    for (const noteName of ["C1", "D", "E", "F", "G", "A", "H", "C2"]) {
+        if (notePositions[noteName] === yPos) {
+            return noteName;
+        }
+    }
+    return null;
+}
+
+// ------------------------------------------------------------------
+// 🧠 Vyhodnocení
+// ------------------------------------------------------------------
+function handleCheck() {
+    if (!gameRunning) return;
+
+    const placedNote = placedElements.find(el => el.classList.contains('placed-note'));
+    const placedAccidental = placedElements.find(el => el.classList.contains('placed-accidental'));
+    
+    if (!placedNote) {
+        resultSpan.textContent = "Nejprve umístěte notu (kolečko)!";
+        return;
+    }
+    
+    const noteYPos = parseFloat(placedNote.getAttribute('data-ypos'));
+    const placedBaseNote = getBaseNoteNameFromY(noteYPos); 
+
+    if (!placedBaseNote) {
+        resultSpan.textContent = "Chyba: Neznámá Y pozice noty.";
+        return;
+    }
+
+    let placedAccidentalChar = placedAccidental ? placedAccidental.textContent : "";
+    
+    let placedFullNote = placedBaseNote;
+
+    if (placedAccidentalChar === "♯") {
+        if (placedBaseNote.startsWith("C")) {
+            placedFullNote = placedBaseNote.replace("C", "CIS"); 
+        } else {
+            placedFullNote += "IS"; 
+        }
+    } else if (placedAccidentalChar === "♭") {
+        if (placedBaseNote.startsWith("C")) {
+            placedFullNote = placedBaseNote.replace("C", "CES"); 
+        } 
+        // ❗ OPRAVA LOGIKY pro ES, DES atd.
+        else if (placedBaseNote === "A") { 
+             placedFullNote = "AS";
+        } else if (placedBaseNote === "H") { 
+             placedFullNote = "HES";
+        }
+         else {
+            placedFullNote += "ES"; // Toto pokryje D -> DES, E -> ES, F -> FES, G -> GES
+        }
+    }
+
+    const isCorrect = (placedFullNote === currentNote);
+
+    if (isCorrect) {
+        resultSpan.textContent = "✅ Správně!";
+        score++;
+        scoreSpan.textContent = score;
+    } else {
+        resultSpan.textContent = `❌ Špatně! Hledaná nota byla: ${currentNote}. Umístili jste: ${placedFullNote}`;
+    }
+
+    setTimeout(() => {
+        nextNote();
+    }, 1500);
+}
+
 
 startBtn.addEventListener("click", startGame);
+checkBtn.addEventListener("click", handleCheck);
+
 </script>
 </body>
 </html>
+
 
 
 
